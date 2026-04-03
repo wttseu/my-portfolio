@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>个人作品集</title>
+  <title>我的前端作品集 - 已部署上线</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -47,10 +47,34 @@
     <p>微信：xxxxxx</p>
     <p>邮箱：xxxx@xxx.com</p>
   </section>
-
+<!-- 回到顶部按钮 -->
+<button id="backToTop" class="back-to-top" title="回到顶部">
+  ↑
+</button>
   <!-- 底部 -->
   <footer>
     <p>©2026 个人作品集 学习记录</p>
   </footer>
+  <script >
+    // 回到顶部按钮功能
+const backToTopBtn = document.getElementById('backToTop');
+
+// 滚动监听 - 控制按钮显示/隐藏
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 300) {
+    backToTopBtn.classList.add('show');
+  } else {
+    backToTopBtn.classList.remove('show');
+  }
+});
+
+// 点击事件 - 平滑回到顶部
+backToTopBtn.addEventListener('click', () => {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+});
+  </script>
 </body>
 </html>
